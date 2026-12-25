@@ -57,6 +57,12 @@ def test_follow_up_is_rewritten_before_search(settings, index):
     assert "Tell me about the Luxe card fee" in llm.prompts[0]
 
 
+def test_an_outage_is_not_reported_as_missing_information(settings, index):
+    weak = settings.model_copy(update={"weak_similarity": 1.0})
+    result, _ = ask(weak, index, LLMUnavailable("quota"), LLMUnavailable("quota"))
+    assert result.status == "unavailable"
+
+
 def test_without_llm_passages_are_offered_but_not_as_an_answer(settings, index):
     result, _ = ask(settings, index, LLMUnavailable("quota"))
     assert result.status == "unavailable" and len(result.sources) == 3

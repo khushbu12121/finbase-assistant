@@ -196,8 +196,6 @@ class Assistant:
     def passages_only(self, retrieval: Retrieval) -> Result:
         """Without an LLM, offer passages to read. Nothing has checked that they answer the
         question, so none is presented as the answer."""
-        if retrieval.best_similarity < self.settings.weak_similarity:
-            return Result("not_found", NOT_FOUND)
         return Result("unavailable", UNAVAILABLE, [self.source(hit) for hit in retrieval.hits[:3]])
 
     @staticmethod
