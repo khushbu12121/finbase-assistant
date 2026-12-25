@@ -1,0 +1,107 @@
+/* A bank passbook: pale green ledger paper, ruled lines, and violet stamp ink for proof. */
+:root {
+  --paper: #e6efeb;
+  --sheet: #f8fbf9;
+  --rule: #b4c9c1;
+  --ink: #14302b;
+  --faded: #49635c;
+  --stamp: #58308f;
+  --stamp-tint: #ddd0f0;
+  --alert: #9a2f1e;
+  font-family: "Mukta", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.5; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 2px; }
+
+.app {
+  height: 100dvh;
+  display: grid;
+  grid-template: "bar" auto "main" 1fr "form" auto / minmax(0, 1fr);
+}
+.app.with-passage {
+  grid-template: "bar bar" auto "main passage" 1fr "form passage" auto / minmax(0, 1fr) minmax(340px, 36%);
+}
+.column { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+
+.bar {
+  grid-area: bar;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 3.5rem;
+  padding: 0 1.5rem;
+  color: #fff;
+  background: var(--ink);
+}
+.brand { font-weight: 700; font-size: 1.15rem; }
+.bar button { padding: 0.2rem 0.8rem; background: none; border: 1px solid currentColor; border-radius: 3px; }
+.bar :focus-visible { outline-color: #fff; }
+
+main { grid-area: main; overflow-y: auto; }
+
+.intro { padding: clamp(2rem, 9vh, 5.5rem) 0 2rem; }
+.intro h1 { max-width: 17ch; font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; font-weight: 700; }
+.intro > p { max-width: 34rem; margin: 1rem 0 2rem; color: var(--faded); }
+.intro li { border-top: 1px solid var(--rule); }
+.intro li:last-child { border-bottom: 1px solid var(--rule); }
+.intro li button { width: 100%; padding: 0.7rem 0; text-align: left; background: none; border: 0; }
+.intro li button:hover { color: var(--stamp); text-decoration: underline; text-underline-offset: 4px; }
+
+article { padding: 1.75rem 0; border-bottom: 1px solid var(--rule); }
+article h2 { margin-bottom: 0.6rem; font-size: 1.25rem; line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; }
+.answer p + p, .answer ul + p, .answer p + ul { margin-top: 0.6rem; }
+.answer > ul:not(.sources) { padding-left: 1.2rem; list-style: disc; }
+.answer.not_found { color: var(--faded); }
+.status { color: var(--faded); }
+.status.failed { color: var(--alert); }
+.note { padding-left: 0.75rem; border-left: 3px solid var(--stamp); font-size: 0.95rem; }
+
+.sources { margin-top: 1rem; display: grid; gap: 0.4rem; }
+.sources button {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+.sources strong { color: var(--stamp); }
+.sources button:hover, .sources button[aria-pressed="true"] { border-color: var(--stamp); }
+.sources button[aria-pressed="true"] { box-shadow: inset 4px 0 0 var(--stamp); }
+
+form { grid-area: form; padding: 0.9rem 0 0.7rem; border-top: 1px solid var(--rule); background: var(--paper); }
+label { font-weight: 600; }
+.entry { display: flex; gap: 0.5rem; margin-top: 0.2rem; }
+.entry input { flex: 1; min-width: 0; padding: 0.6rem 0.8rem; background: var(--sheet); border: 1px solid var(--faded); border-radius: 3px; }
+.entry input::placeholder { color: var(--faded); }
+.entry button { padding: 0 1.5rem; font-weight: 700; color: #fff; background: var(--stamp); border: 0; border-radius: 3px; }
+.caution { margin-top: 0.35rem; font-size: 0.88rem; color: var(--faded); }
+
+.passage { grid-area: passage; overflow-y: auto; padding: 1.5rem; background: var(--sheet); border-left: 1px solid var(--rule); }
+.passage header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.passage h2 { font-size: 1.2rem; line-height: 1.3; }
+.close { padding: 0.1rem 0.7rem; background: none; border: 1px solid var(--faded); border-radius: 3px; }
+.where { margin: 0.5rem 0 1rem; font-size: 0.92rem; line-height: 1.45; color: var(--faded); overflow-wrap: anywhere; }
+.excerpt > * { padding: 0.6rem 0; border-top: 1px solid var(--rule); font-size: 0.98rem; font-variant-numeric: tabular-nums; }
+.excerpt dl > div { display: grid; grid-template-columns: 42% 1fr; gap: 0.75rem; }
+.excerpt dt { color: var(--faded); }
+mark { padding: 0 0.15em; color: var(--stamp); font-weight: 700; background: var(--stamp-tint); }
+
+@media (max-width: 820px) {
+  .app.with-passage { grid-template: "bar" auto "main" 1fr "form" auto / minmax(0, 1fr); }
+  .passage { position: fixed; z-index: 1; inset: auto 0 0; max-height: 75dvh; border-top: 4px solid var(--stamp); border-left: 0; }
+  .column, .bar { padding-inline: 1rem; }
+}

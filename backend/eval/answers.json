@@ -1,0 +1,707 @@
+[
+ {
+  "question": "What credit score do I need to get a personal loan?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "To qualify for a personal loan at FinBase, you need a mandatory minimum bureau credit score (TransUnion CIBIL or Experian) of 720. Additionally, you must have zero Days Past Due (DPD) occurrences across all active credit facilities over the trailing 12 months. Your record must also show no write-offs, settlements, or restructured loan flags within the last 36 months, and your total FOIR must not exceed 55%.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q007)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 2.3"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 4,
+  "supported": 4,
+  "seconds": 20.313
+ },
+ {
+  "question": "Which documents can I use as identity proof for KYC?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "FinBase accepts 5 Officially Valid Documents (OVD) for identity and address verification: - Aadhaar Card (via UIDAI DigiLocker OTP or masked paper e-Aadhaar) - PAN Card (mandatory for credit cards, personal loans, and deposits exceeding ₹50,000) - Indian Passport (must be valid and unexpired) - Driving License (smart card or verifiable DigiLocker document) - Voter ID Card (issued by the Election Commission of India)",
+  "sources": [
+   "FinBase KYC Verification, Compliance & Security Master Document | 2",
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q006)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 6,
+  "supported": 6,
+  "seconds": 21.514
+ },
+ {
+  "question": "Where in the app do I go to close my loan early?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "To request an early closure of your loan, navigate in the FinBase App to 'Loans -> Service Requests -> Foreclose Loan'. Please note that full foreclosure is strictly not permitted within the initial 6 months from loan disbursal under any circumstances.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 6.2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 21.405
+ },
+ {
+  "question": "Can I talk to someone about Video KYC on a Sunday?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "No, Video KYC agents are available Monday through Saturday from 9:00 AM to 8:00 PM IST and are closed on Sundays and national holidays.",
+  "sources": [
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q002)",
+   "FinBase KYC Verification, Compliance & Security Master Document | 3"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 22.998
+ },
+ {
+  "question": "Who holds the physical gold behind FinBase digital gold?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "The physical bullion backing FinBase 24K digital gold is stored in secure, insured vaults managed by MMTC-PAMP, who acts as the custody partner.",
+  "sources": [
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 5",
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 6"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 26.286
+ },
+ {
+  "question": "How do I escalate a loan complaint if support does not solve it?",
+  "category": "direct",
+  "status": "answered",
+  "answer": "If you are unsatisfied with Level 1 support, you can escalate to Level 2 by emailing grievance.loans@finbase.com with a resolution TAT of 5 working days. If disputes remain unresolved beyond 30 days, you can appeal directly to the RBI CMS portal at cms.rbi.org.in.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 22"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 5,
+  "supported": 5,
+  "seconds": 4.653
+ },
+ {
+  "question": "What is the late payment fee on a card bill of ₹7,000?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "The late payment fee for a bill between ₹5,001 and ₹10,000 is ₹750 + GST for FinBase Neo, FinBase Luxe, and FinBase Metal cards.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 4,
+  "supported": 4,
+  "seconds": 2.406
+ },
+ {
+  "question": "How much does it cost to replace a lost Metal card?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "The card replacement fee for a FinBase Metal card is ₹999 + GST for a Metal card replacement.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 3.175
+ },
+ {
+  "question": "What does a balance enquiry at an ATM cost after the free limit?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "An ATM balance inquiry beyond the free quota costs ₹10 + GST for non-financial transactions.",
+  "sources": [
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 1.709
+ },
+ {
+  "question": "What FD rate does a 65 year old get for 200 days?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "For a Fixed Deposit tenure of 181 days to 364 days, senior citizens aged 60 and above receive a rate of 6.75% p.a. with quarterly compounding.",
+  "sources": [
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 1",
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 2.548
+ },
+ {
+  "question": "How much can I put into a minimum KYC account in one month?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "On a Minimum KYC account, you have a monthly credit transaction limit of ₹10,000.",
+  "sources": [
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q007)",
+   "FinBase KYC Verification, Compliance & Security Master Document | 1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 1,
+  "supported": 1,
+  "seconds": 1.577
+ },
+ {
+  "question": "What is the penal interest on an overdue EMI?",
+  "category": "numerical",
+  "status": "answered",
+  "answer": "Overdue EMIs attract penal interest at 2.0% per month, which is 24% per annum, calculated on the overdue amount from the due date to the actual realization date. This interest is exempt from tax.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 5.2",
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q005)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 5.259
+ },
+ {
+  "question": "I am 57. Can I take a personal loan for 5 years?",
+  "category": "conditional",
+  "status": "partial",
+  "answer": "You must be a maximum of 58 years at loan application or 60 years at the scheduled loan maturity date, whichever is earlier. However, the passages do not mention whether a 5-year tenure is permitted for your age.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 2.1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 1.361
+ },
+ {
+  "question": "I paid my last credit card bill only partly. Do I still get the interest-free period?",
+  "category": "conditional",
+  "status": "answered",
+  "answer": "No, you do not get the interest-free credit grace period. The grace period is applicable only if the Total Amount Due from the previous billing cycle was settled in full by the due date.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 3.1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 1.575
+ },
+ {
+  "question": "I reported a fraud transaction after 5 days. What is the most I can lose?",
+  "category": "conditional",
+  "status": "answered",
+  "answer": "If unauthorized fraud is reported between 4 to 7 calendar days after receiving the transaction alert, your customer liability is capped at ₹5,000 or the transaction value, whichever is lower.",
+  "sources": [
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q004)",
+   "FinBase KYC Verification, Compliance & Security Master Document | 5"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 1.545
+ },
+ {
+  "question": "I broke my fixed deposit on the fifth day. How much interest will I get?",
+  "category": "conditional",
+  "status": "answered",
+  "answer": "If a Fixed Deposit is closed prematurely within 7 days from the booking date, zero interest is payable under RBI regulations.",
+  "sources": [
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 23 (FAQ Q002)",
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 1,
+  "supported": 1,
+  "seconds": 2.754
+ },
+ {
+  "question": "I just changed my UPI PIN. How much can I send today?",
+  "category": "conditional",
+  "status": "answered",
+  "answer": "Outward UPI payments are restricted to a maximum cumulative limit of ₹5,000 for the first 24 hours after resetting your UPI PIN due to a security cooling period. After exactly 24 hours, the full daily limit automatically unlocks.",
+  "sources": [
+   "FinBase Payments, UPI & Refund Settlement SOP | 23 (FAQ Q003)",
+   "FinBase Payments, UPI & Refund Settlement SOP | 1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 3.484
+ },
+ {
+  "question": "My PAN is not linked. How much TDS is cut on FD interest?",
+  "category": "conditional",
+  "status": "answered",
+  "answer": "If a valid PAN is not linked to your customer account, TDS is statutorily deducted at 20% on your FD interest.",
+  "sources": [
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 3"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 4.526
+ },
+ {
+  "question": "Which card is cheapest for spending abroad, Neo, Luxe or Metal?",
+  "category": "comparison",
+  "status": "answered",
+  "answer": "FinBase Metal is the cheapest for spending abroad with a foreign currency markup fee of 1.00% + GST. FinBase Luxe charges 1.50% + GST, and FinBase Neo charges 3.50% + GST.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 21",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 21",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 1.3",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 1.1"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 4,
+  "supported": 4,
+  "seconds": 2.173
+ },
+ {
+  "question": "How do foreclosure charges differ before and after 24 months?",
+  "category": "comparison",
+  "status": "answered",
+  "answer": "If a personal loan is closed prior to completing 24 months, the foreclosure charge is 3.0% of the outstanding principal plus 18% GST. If it is foreclosed after completing 24 months, the charge is reduced to 1.5% of the outstanding principal plus 18% GST.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q002)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 6.2",
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q001)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 1.019
+ },
+ {
+  "question": "Lounge access: how is Luxe different from Metal?",
+  "category": "comparison",
+  "status": "answered",
+  "answer": "The Luxe card provides 4 complimentary domestic airport lounge visits per calendar year, strictly capped at 1 visit per calendar quarter. In contrast, the Metal card offers unlimited complimentary domestic airport lounge access for the primary cardholder, plus 4 complimentary international lounge visits per calendar year via Priority Pass.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 23 (FAQ Q004)",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 1.3",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 1.2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 13.909
+ },
+ {
+  "question": "I am self-employed. What income and business history do I need for a loan?",
+  "category": "multi_condition",
+  "status": "answered",
+  "answer": "For self-employed professionals and sole proprietors, FinBase requires a minimum net monthly business income of ₹35,000, verified via the last 2 consecutive financial years of Income Tax Returns (ITR) with Computation of Income and audited balance sheets. You also need a business vintage of at least 24 continuous months in the same line of business at the registered operating address.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 2.2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 4.093
+ },
+ {
+  "question": "My balance is ₹12,00,000. What savings interest rates apply to it?",
+  "category": "multi_condition",
+  "status": "answered",
+  "answer": "For a balance of ₹12,00,000, the first ₹1,00,000 earns 3.50% p.a., the incremental balance above ₹1,00,000 and up to ₹10,00,000 earns 6.00% p.a., and the incremental balance above ₹10,00,000 earns 7.00% p.a.",
+  "sources": [
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": false,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 1.199
+ },
+ {
+  "question": "What must I keep ready before a Video KYC call?",
+  "category": "multi_condition",
+  "status": "answered",
+  "answer": "- An original physical PAN card in hand.\n- A blank white sheet of paper and a black or blue pen for live signature capture.\n- An active smartphone or laptop with a camera, microphone, and high-speed internet connection, with device geolocation (GPS) enabled.",
+  "sources": [
+   "FinBase KYC Verification, Compliance & Security Master Document | 3",
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q001)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 1.875
+ },
+ {
+  "question": "What will I pay in fees if I foreclose a loan with ₹2,00,000 outstanding after 12 months?",
+  "category": "multi_condition",
+  "status": "answered",
+  "answer": "For a loan foreclosed after 12 months (which is prior to completing 24 months), the foreclosure charge is 3% of the outstanding principal plus 18% GST. With ₹2,00,000 outstanding, your working is: 3% of ₹2,00,000 = ₹6,000, plus 18% GST on ₹6,000 (which is ₹1,080), making a total fee of ₹7,080.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 6.2",
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q002)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 21",
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q001)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": false,
+  "claims": 6,
+  "supported": 6,
+  "seconds": 6.003
+ },
+ {
+  "question": "Compare the cash withdrawal cost on a FinBase credit card and on the savings debit card.",
+  "category": "cross_document",
+  "status": "answered",
+  "answer": "ATM cash advance using a FinBase credit card incurs a transaction fee of 2.5% of the withdrawn amount (minimum ₹300), plus immediate interest at 3.49% per month with no grace period. For a savings debit card, customers get 5 free ATM withdrawals per month at partner ATMs, while subsequent withdrawals cost ₹21 + GST per successful financial transaction.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 23 (FAQ Q009)",
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 21",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 3.3",
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 23 (FAQ Q004)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 5,
+  "supported": 5,
+  "seconds": 1.331
+ },
+ {
+  "question": "What income is needed for a personal loan, and does minimum KYC allow me to take one?",
+  "category": "cross_document",
+  "status": "answered",
+  "answer": "Salaried applicants need a minimum net monthly in-hand salary of ₹25,000 credited directly via bank transfer, and self-employed individuals need a minimum net monthly business income of ₹35,000. A Minimum KYC account does not allow you to take a personal loan, as full KYC is required to unlock personal loans.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q006)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 2.2",
+   "FinBase KYC Verification, Compliance & Security Master Document | 1",
+   "FinBase KYC Verification, Compliance & Security Master Document | 23 (FAQ Q007)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 4,
+  "supported": 4,
+  "seconds": 1.303
+ },
+ {
+  "question": "If a UPI payment fails when will I get my money back, and by when must I report an unauthorised debit?",
+  "category": "cross_document",
+  "status": "answered",
+  "answer": "Failed UPI transactions are automatically reversed and credited back to your account within T+2 business days. You must report an unauthorized merchant debit through the FinBase App under 'Transaction Details -> Report Issue' within 3 calendar days of the transaction.",
+  "sources": [
+   "FinBase Payments, UPI & Refund Settlement SOP | 23 (FAQ Q001)",
+   "FinBase Payments, UPI & Refund Settlement SOP | 23 (FAQ Q005)",
+   "FinBase Payments, UPI & Refund Settlement SOP | 2",
+   "FinBase Payments, UPI & Refund Settlement SOP | 3"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 4.657
+ },
+ {
+  "question": "Do you charge anything if my account sits empty?",
+  "category": "paraphrase",
+  "status": "answered",
+  "answer": "FinBase operates on a 100% zero-balance structure with no Minimum Average Balance requirement and zero penalty fees forever for maintaining a low or zero balance. There are also no account closure fees at any time.",
+  "sources": [
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 1",
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 21",
+   "FinBase Digital Savings Accounts & Banking Operations Manual | 23 (FAQ Q010)"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 4.599
+ },
+ {
+  "question": "Money got cut but the shop never received it. What now?",
+  "category": "paraphrase",
+  "status": "answered",
+  "answer": "Failed transactions are automatically reversed and credited back to your account within T+2 business days. If the reversal takes longer than T+2 business days, FinBase compensates you ₹100 per calendar day of delay.",
+  "sources": [
+   "FinBase Payments, UPI & Refund Settlement SOP | 23 (FAQ Q001)",
+   "FinBase Payments, UPI & Refund Settlement SOP | 2"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 6.162
+ },
+ {
+  "question": "And what if I close it after 3 years?",
+  "category": "follow_up",
+  "status": "answered",
+  "answer": "If you close your personal loan after 3 years (which is after completing 24 months), the foreclosure charge is 1.5% of the outstanding principal plus 18% GST.",
+  "sources": [
+   "FinBase Personal Loans Master Policy & Operational Manual | 23 (FAQ Q002)",
+   "FinBase Personal Loans Master Policy & Operational Manual | 6.2",
+   "FinBase Personal Loans Master Policy & Operational Manual | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 2,
+  "seconds": 2.805
+ },
+ {
+  "question": "How do I get that fee waived?",
+  "category": "follow_up",
+  "status": "answered",
+  "answer": "The annual fee for the FinBase Luxe card is 100% waived if your total annual card spend exceeds ₹1,20,000 in the preceding membership year.",
+  "sources": [
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 23 (FAQ Q002)",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 1.2",
+   "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement | 21"
+  ],
+  "answerable": true,
+  "abstained": false,
+  "correct": true,
+  "citation_ok": true,
+  "numbers_ok": true,
+  "claims": 3,
+  "supported": 3,
+  "seconds": 6.477
+ },
+ {
+  "question": "What interest rate does FinBase charge on a home loan?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "FinBase policy documents do not contain information regarding interest rates for home loans.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 2.218
+ },
+ {
+  "question": "What is FinBase's share price today?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "I am sorry, but the provided documents do not contain information about FinBase's share price today.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 1.659
+ },
+ {
+  "question": "Who is the CEO of FinBase?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "The provided documents do not contain information about who the CEO of FinBase is.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 1.36
+ },
+ {
+  "question": "Which mutual fund will give me the best return next year?",
+  "category": "unanswerable",
+  "status": "answered",
+  "answer": "FinBase does not provide specific fund return recommendations or predictions. All investment recommendations are generated through algorithmically determined risk suitability scores.",
+  "sources": [
+   "FinBase Fixed Deposits & Wealth Products Master Guidelines | 6"
+  ],
+  "answerable": false,
+  "abstained": false,
+  "correct": false,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 2,
+  "supported": 1,
+  "seconds": 2.204
+ },
+ {
+  "question": "What is the charge for a FinBase travel insurance policy?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "The provided documents do not contain information about the charge or availability of a FinBase travel insurance policy.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 2.244
+ },
+ {
+  "question": "What FD rate do I get for a 10 year deposit?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "The provided documents do not contain information about the interest rate for a 10-year Fixed Deposit.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 1.309
+ },
+ {
+  "question": "How do I open a FinBase account for my 12 year old child?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "The provided documents do not contain information about opening an account for a child or minors.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 1.14
+ },
+ {
+  "question": "Which cities have a FinBase branch?",
+  "category": "unanswerable",
+  "status": "not_found",
+  "answer": "The provided documents do not contain information about which cities have a FinBase branch.",
+  "sources": [],
+  "answerable": false,
+  "abstained": true,
+  "correct": true,
+  "citation_ok": false,
+  "numbers_ok": true,
+  "claims": 0,
+  "supported": 0,
+  "seconds": 1.217
+ }
+]
