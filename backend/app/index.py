@@ -46,14 +46,37 @@ class HashingEmbedder:
         return vectors
 
 
+class MiniLMEmbedder:
+    """all-MiniLM-L6-v2 on ONNX Runtime: no PyTorch, tuned for a small shared CPU.
+
+    Chroma pads every text to 256 tokens, although a question has about 15, and lets ONNX start
+    one thread per host core. On a fraction of a CPU that costs seconds per question. Without
+    padding each text is embedded on its own; the attention mask ignored padding anyway.
+    """
+
+    def __init__(self):
+        import onnxruntime
+        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
+
+        self.base = ONNXMiniLM_L6_V2()
+        self.base._download_model_if_not_exists()
+        self.base.tokenizer.no_padding()
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = 1
+        folder = Path(self.base.DOWNLOAD_PATH) / self.base.EXTRACTED_FOLDER_NAME
+        self.base.model = onnxruntime.InferenceSession(
+            str(folder / "model.onnx"), options, providers=["CPUExecutionProvider"]
+        )
+
+    def __call__(self, texts: list[str]) -> list:
+        return [self.base([text])[0] for text in texts]
+
+
 def make_embedder(name: str):
     if name == "hashing":
         return HashingEmbedder()
     if name == "minilm":
-        # all-MiniLM-L6-v2 on ONNX Runtime: runs on a small CPU server without PyTorch.
-        from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
-
-        return ONNXMiniLM_L6_V2()
+        return MiniLMEmbedder()
     raise ValueError(f"Unknown embedding: {name}")
 
 

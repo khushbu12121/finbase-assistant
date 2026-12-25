@@ -29,7 +29,9 @@ class Gemini:
         self.key = settings.gemini_api_key
         self.models = [m.strip() for m in settings.gemini_models.split(",") if m.strip()]
         self.base_url = settings.gemini_base_url.rstrip("/")
-        self.client = client or httpx.Client(timeout=40)
+        self.client = client or httpx.Client(
+            timeout=40, limits=httpx.Limits(keepalive_expiry=120)  # avoids a new TLS handshake
+        )
 
     @property
     def available(self) -> bool:

@@ -71,3 +71,17 @@ def test_without_llm_passages_are_offered_but_not_as_an_answer(settings, index):
 ])
 def test_unsupported_numbers(answer, evidence, expected):
     assert unsupported_numbers(answer, evidence) == expected
+
+
+POLICY = "3% before 24 months, plus 18% GST. Maximum age 60 years."
+
+
+@pytest.mark.parametrize("answer, customer, expected", [
+    ("3% of ₹2,00,000 = ₹6,000, GST at 18% = ₹1,080, total ₹7,080", "₹2,00,000 after 12 months", []),
+    ("Total ₹7,080: 3% of ₹2,00,000 is ₹6,000 and 18% GST is ₹1,080", "₹2,00,000", []),
+    ("57 + 5 = 62, above 60", "I am 57, 5 years", []),
+    ("3% of ₹2,00,000 = ₹6,500", "₹2,00,000", ["6,500"]),
+    ("You pay ₹6,000", "₹2,00,000", ["6,000"]),  # right, but no working shown
+])
+def test_shown_working_is_recalculated(answer, customer, expected):
+    assert unsupported_numbers(answer, POLICY, customer) == expected

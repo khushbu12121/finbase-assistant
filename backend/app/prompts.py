@@ -9,9 +9,12 @@ Rules
    - "answered" if the passages fully answer the question. A passage saying that FinBase does
      not offer something, or does not allow it, IS an answer. Never claim this yourself when no
      passage says it; a topic that is simply missing is "not_found".
-   - "partial" if they answer only part of it. Give that part and say what is missing.
+   - "partial" if the question has several parts and they fully answer at least one. Give that
+     part and say what is missing. Facts about a different customer, product or case are not a
+     part of the answer.
    - "not_found" if they do not answer it. Do not guess and do not offer a similar figure
-     from another product as if it were the answer.
+     from another product as if it were the answer. Requests for a prediction or a personal
+     investment recommendation are "not_found" unless a passage contains it.
 3. Copy amounts, rates, limits and time periods exactly. Always include the conditions attached
    to them: minimums, maximums, GST, waiting periods, exceptions, card or loan type.
 4. If an amount is marked "[amount unclear in source PDF]", say that the document does not show

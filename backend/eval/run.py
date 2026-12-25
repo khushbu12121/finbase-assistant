@@ -106,7 +106,7 @@ def evaluate_answers(assistant: Assistant, questions: list[dict], delay: float) 
             "correct": said_something and is_correct(result.answer, q["expect"]) if q["evidence"]
             else not said_something,
             "citation_ok": bool(q["evidence"]) and any(supports(c, e) for c in cited for e in q["evidence"]),
-            "numbers_ok": not unsupported_numbers(result.answer, evidence_text),
+            "numbers_ok": not unsupported_numbers(result.answer, evidence_text, q["question"]),
             "claims": claims, "supported": supported,
             "seconds": sum(result.timings_ms.values()) / 1000,
         })
@@ -123,7 +123,7 @@ def evaluate_answers(assistant: Assistant, questions: list[dict], delay: float) 
         f"| Answer correctness | {percent(average(yes, 'correct'))} | every expected fact is in the answer ({len(yes)} questions) |",
         f"| Citation accuracy | {percent(average([r for r in yes if not r['abstained']], 'citation_ok'))} | a cited passage contains the reference evidence |",
         f"| Groundedness | {percent(sum(r['supported'] for r in spoken) / max(claims, 1))} | claims supported by the cited passages, LLM judge ({claims} claims) |",
-        f"| Numbers found in cited passages | {percent(average(spoken, 'numbers_ok'))} | exact check, calculated figures count as misses |",
+        f"| Numbers verified | {percent(average(spoken, 'numbers_ok'))} | in the cited passages, or recalculated from the customer's own figures |",
         f"| Correct refusals | {percent(average(no, 'abstained'))} | unanswerable questions refused ({len(no)} questions) |",
         f"| Hallucination rate | {percent(1 - average(no, 'abstained'))} | unanswerable questions that got an answer |",
         f"| Wrong refusals | {percent(average(yes, 'abstained'))} | answerable questions refused |",

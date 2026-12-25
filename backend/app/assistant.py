@@ -61,9 +61,32 @@ def numbers_in(text: str) -> dict[float, str]:
     return found
 
 
-def unsupported_numbers(answer: str, evidence: str) -> list[str]:
-    known = numbers_in(evidence)
-    return [shown for value, shown in numbers_in(answer).items() if value not in known]
+def follows_from(value: float, own: set[float], shown: set[float]) -> bool:
+    """True if one step on a customer's figure gives the value: 57 + 5, or 3% of 2,00,000."""
+    for a in own & shown:
+        for b in shown:
+            for result in (a + b, a - b, b - a, a * b, a * b / 100, a + a * b / 100):
+                if abs(result - value) < 0.01 or (value >= 100 and round(result) == value):
+                    return True
+    return False
+
+
+def unsupported_numbers(answer: str, evidence: str, customer: str = "") -> list[str]:
+    """Numbers in the answer that are neither in the evidence nor calculated from the customer's
+    own figures. Every operand must be visible in the answer, so only shown working counts."""
+    own = set(numbers_in(customer))
+    known = set(numbers_in(evidence)) | own
+    in_answer = numbers_in(answer)
+    open_values = [value for value in in_answer if value not in known]
+    progress = True
+    while progress:  # a result can feed the next step: 6,000, then 18% of it, then the total
+        progress = False
+        for value in list(open_values):
+            if follows_from(value, own, set(in_answer) - set(open_values)):
+                open_values.remove(value)
+                own.add(value)
+                progress = True
+    return [in_answer[value] for value in open_values]
 
 
 def format_passage(number: int, hit: Hit) -> str:
@@ -140,18 +163,18 @@ class Assistant:
     def generate(self, message: str, question: str, hits: list[Hit]) -> Result:
         passages = "\n\n".join(format_passage(n, hit) for n, hit in enumerate(hits, start=1))
         prompt = answer_prompt(message, question, passages)
-        evidence = f"{passages}\n{message}\n{question}"
+        customer = f"{message}\n{question}"
 
         for attempt in range(2):
             reply = self.llm.json(ANSWER_SYSTEM, prompt, ANSWER_SCHEMA)
             status, answer = reply.get("status"), str(reply.get("answer", "")).strip()
             if status not in ("answered", "partial") or not answer:
-                safe = answer and not unsupported_numbers(answer, evidence)
+                safe = answer and not unsupported_numbers(answer, passages, customer)
                 return Result("not_found", answer if safe else NOT_FOUND)
 
             cited = [n for n in dict.fromkeys(reply.get("citations", []))
                      if isinstance(n, int) and 1 <= n <= len(hits)]
-            unverified = unsupported_numbers(answer, evidence)
+            unverified = unsupported_numbers(answer, passages, customer)
             if cited and not unverified:
                 break
             if attempt == 0:

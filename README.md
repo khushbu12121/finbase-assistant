@@ -2,7 +2,7 @@
 
 A customer support assistant that answers questions from six FinBase policy PDFs. It retrieves the relevant policy text first, answers only from that text, and shows the exact passage behind every answer. When the documents do not contain the answer, it says so.
 
-**Live app:** _add URL_ | **Video:** _add URL_ | **API docs:** `/docs` on the live app
+**Live app:** https://finbase-assistant.onrender.com (free server: the first load after a break can take a minute) | **Video:** _add URL_ | **API docs:** `/docs` on the live app
 
 ## Architecture
 
@@ -69,14 +69,14 @@ De-duplication masks only a section's own number, not every digit. Two rules tha
 1. Below a minimum similarity, the LLM is not called at all.
 2. The LLM returns JSON with a status, the answer and the passage numbers it used.
 3. Citations are checked against the retrieved passages. An answer with no valid source is not shown.
-4. Every number in the answer must appear in the passages or the question. If not, the answer is sent back once; if it still fails, the interface shows a warning.
+4. Every number in the answer must appear in the passages or the question, or follow from the customer's own figures by working shown in the answer, which the code recalculates. If not, the answer is sent back once; if it still fails, the interface shows a warning.
 5. Text inside the question and the passages is treated as data, not as instructions.
 
 If Gemini is unavailable, the client tries each model again. If that fails, the app says so and lists the closest passages to read. It does not present one as the answer, because nothing has checked that it fits the question.
 
 ## Evaluation
 
-`backend/eval/questions.json` has 40 questions written for this project: direct, numerical, conditional, comparison, multi-condition, cross-document, paraphrased, follow-up, and 8 that the documents cannot answer. Relevance is judged by evidence text instead of chunk ids, so different chunking strategies can be compared fairly.
+`backend/eval/questions.json` has 50 questions written for this project: direct, numerical, conditional, comparison, multi-condition, cross-document, paraphrased, follow-up, 8 that the documents cannot answer, and 10 held out. Relevance is judged by evidence text instead of chunk ids, so different chunking strategies can be compared fairly.
 
 The results below are written by the evaluation script.
 
@@ -113,12 +113,12 @@ _Measured on 2026-12-25._
 |---|---|---|
 | Answer correctness | 96.9% | every expected fact is in the answer (32 questions) |
 | Citation accuracy | 100.0% | a cited passage contains the reference evidence |
-| Groundedness | 98.9% | claims supported by the cited passages, LLM judge (94 claims) |
-| Numbers found in cited passages | 97.0% | exact check, calculated figures count as misses |
-| Correct refusals | 87.5% | unanswerable questions refused (8 questions) |
-| Hallucination rate | 12.5% | unanswerable questions that got an answer |
+| Groundedness | 99.0% | claims supported by the cited passages, LLM judge (105 claims) |
+| Numbers found in cited passages | 97.1% | exact check, calculated figures count as misses |
+| Correct refusals | 75.0% | unanswerable questions refused (8 questions) |
+| Hallucination rate | 25.0% | unanswerable questions that got an answer |
 | Wrong refusals | 0.0% | answerable questions refused |
-| Median response time | 2.5 s | |
+| Median response time | 3.6 s | |
 
 | Question type | Correct |
 |---|---|
@@ -130,23 +130,28 @@ _Measured on 2026-12-25._
 | cross document | 3/3 |
 | paraphrase | 2/2 |
 | follow up | 2/2 |
-| unanswerable | 7/8 |
+| unanswerable | 6/8 |
 
 Questions it got wrong:
 
-- My balance is ₹12,00,000. What savings interest rates apply to it? (answered)
+- What will I pay in fees if I foreclose a loan with ₹2,00,000 outstanding after 12 months? (answered)
 - Which mutual fund will give me the best return next year? (answered)
+- How do I open a FinBase account for my 12 year old child? (partial)
 <!-- answers:end -->
 
-### What the first run changed
+### What the runs changed
 
-The first full run scored 96.9% on correctness. Reading all 40 answers showed that the score was not quite right:
+Every answer was read after each run, not only the score.
 
-- **A correct answer was marked wrong.** The check expected `3.5` and rejected `3.50%`. The check was fixed.
-- **A weak answer was marked correct.** Asked whether a 57-year-old can take a five-year loan, the assistant quoted the age limit of 60 at maturity but did not conclude that the answer is no. The check is now stricter, and the prompt asks for rules to be applied to the customer's details.
-- **One answer made an unsupported claim.** Asked for the best mutual fund, it said FinBase gives no such recommendations, which no passage states. The prompt now forbids this.
+| Run | Finding | Change |
+|---|---|---|
+| 1 | A correct answer was marked wrong: the check expected `3.5` and rejected `3.50%` | Fixed the check |
+| 1 | A weak answer was marked correct: for a 57-year-old asking about a five-year loan, it quoted the age limit but did not say no | Stricter check; the prompt asks for rules to be applied to the customer's details |
+| 2 | The number check rejected a correct calculation (3% of ₹2,00,000), so the second draft left the result out | Code now recalculates shown working instead of rejecting it |
+| 1, 2 | Asked for the best mutual fund, it replied with a loosely related statement instead of refusing | Clearer definition of `not_found` |
+| 2 | Asked about an account for a child, it described adult accounts | Clearer definition of `partial` |
 
-The prompt was changed after seeing these questions, so results from later runs are not from unseen data.
+The prompt was changed after seeing the first 40 questions. Ten `held out` questions were therefore added after the last change, and their score is listed separately. LLM output varies between runs, so a difference of one or two questions is not meaningful.
 
 Similarity alone cannot detect unanswerable questions: in the first run they reached 0.66, while some answerable ones were as low as 0.31. The minimum similarity therefore only blocks clearly unrelated input, and refusing is left to the LLM and the checks after it.
 

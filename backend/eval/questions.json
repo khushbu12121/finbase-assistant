@@ -745,5 +745,166 @@
   "question": "Which cities have a FinBase branch?",
   "evidence": [],
   "expect": []
+ },
+ {
+  "category": "held_out",
+  "question": "What do I pay to get a physical debit card?",
+  "evidence": [
+   {
+    "file": "sample_4.pdf",
+    "contains": [
+     "physical debit card",
+     "₹199"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "199"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "My CIBIL score is 765. What interest rate range will I get on a personal loan?",
+  "evidence": [
+   {
+    "file": "sample_5.pdf",
+    "contains": [
+     "750 to 779"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "12%",
+    "12.00%"
+   ],
+   [
+    "13.99%"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "Two of my EMI payments bounced. What are the bounce charges?",
+  "evidence": [
+   {
+    "file": "sample_5.pdf",
+    "contains": [
+     "bounce",
+     "₹500"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "500"
+   ],
+   [
+    "gst"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "Will my Neo card give cashback when I buy petrol?",
+  "evidence": [
+   {
+    "file": "sample_3.pdf",
+    "contains": [
+     "fuel purchases"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "do not",
+    "does not",
+    "not earn",
+    "no,",
+    "no.",
+    "excluded",
+    "not eligible"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "My outstanding loan principal is ₹4,00,000. How much can I part-prepay this year without a charge?",
+  "evidence": [
+   {
+    "file": "sample_5.pdf",
+    "contains": [
+     "part-prepay",
+     "25%"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "25%"
+   ],
+   [
+    "100000",
+    "1 lakh"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "I have not used my account for two years. How do I start using it again?",
+  "evidence": [
+   {
+    "file": "sample_6.pdf",
+    "contains": [
+     "re-kyc"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "video"
+   ],
+   [
+    "app"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "My card bill is ₹20,000. What is the minimum I must pay?",
+  "evidence": [
+   {
+    "file": "sample_3.pdf",
+    "contains": [
+     "5%",
+     "₹250"
+    ]
+   }
+  ],
+  "expect": [
+   [
+    "1000"
+   ]
+  ]
+ },
+ {
+  "category": "held_out",
+  "question": "Does FinBase give education loans for studying abroad?",
+  "evidence": [],
+  "expect": []
+ },
+ {
+  "category": "held_out",
+  "question": "What is the yearly rent for a FinBase bank locker?",
+  "evidence": [],
+  "expect": []
+ },
+ {
+  "category": "held_out",
+  "question": "Can I buy US stocks through FinBase?",
+  "evidence": [],
+  "expect": []
  }
 ]
