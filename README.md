@@ -2,7 +2,7 @@
 
 A customer support assistant that answers questions from six FinBase policy PDFs. It retrieves the relevant policy text first, answers only from that text, and shows the exact passage behind every answer. When the documents do not contain the answer, it says so.
 
-**Live app:** https://finbase-assistant.onrender.com (free server: the first load after a break can take a minute) | **Video:** _add URL_ | **API docs:** `/docs` on the live app
+**Live app:** https://finbase-assistant.onrender.com (free server: the first load after a break can take a minute) | **Video:** **Video:** https://www.loom.com/share/aapka-link | **API docs:** `/docs` on the live app
 
 ## Architecture
 
